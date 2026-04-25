@@ -43,4 +43,7 @@ RUN pip3 install -U rosdep && \
 # 6) Source ROS 2 on container startup
 RUN echo "source /opt/ros/humble/setup.bash" >> /root/.bashrc
 
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+ENTRYPOINT ["/entrypoint.sh"]
 CMD ["/bin/bash"]

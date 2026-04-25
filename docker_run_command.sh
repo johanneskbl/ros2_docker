@@ -10,8 +10,7 @@ set -e
 xhost +local:root
 
 # 2) Run the container
-sudo docker run \
-	ros2_image:latest \
+sudo docker run -itd \
 	--name ros2_container \
 	-v $HOME/ros:/ros \
 	--network host \
@@ -20,4 +19,5 @@ sudo docker run \
 	-e XAUTHORITY=/root/.Xauthority \
 	--cap-add=SYS_PTRACE \
 	-v /tmp/.X11-unix:/tmp/.X11-unix \
-	-v $HOME/.Xauthority:/root/.Xauthority:ro
+	-v $HOME/.Xauthority:/root/.Xauthority:ro \
+	ros2:latest "$@"
